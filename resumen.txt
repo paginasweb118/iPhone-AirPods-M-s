@@ -1,0 +1,27 @@
+RESUMEN DE CAMBIOS
+==================
+
+## Sesión actual
+
+### Productos: talles / colores / variantes → compatibilidad con iPhone
+- Se eliminó del editor de producto (admin) el manejo de `sizes`, `colors` y `variants`.
+- Se reemplazó por el campo **Compatibilidad con iPhone**:
+  - Lista de modelos conocidos (chips con toggle on/off) tomada de `DB.getIPhoneModels()`.
+  - Campo para agregar modelos nuevos (se guardan en `iphoneModels` y quedan disponibles en el filtro del catálogo, home y editor).
+  - Los modelos elegidos se guardan en el producto como `compatibility`.
+- Límite de imágenes por producto subido de 8 a 20 (label, validación y dropzone).
+
+### Panel admin: nueva sección "Pagos"
+- Nueva pestaña **Pagos** en el panel.
+- Configuración de **Transferencia bancaria**: activar/desactivar, titular, banco, número de cuenta, tipo de cuenta, datos adicionales e instrucciones.
+- Configuración de **Pagar en el momento**: activar/desactivar, nombre del método, instrucciones y condiciones.
+- Guarda en `settings.bankTransfer` y `settings.payOnSpot` (mismos datos que lee el checkout).
+- Se quitó el textarea "Métodos de pago" de Configuración (las tarjetas físicas ya no se usan); ahora apunta a la sección Pagos.
+
+### Pedidos: datos de pago visibles
+- El detalle de un pedido en el panel muestra los datos de transferencia (titular, banco, cuenta, tipo, datos adicionales, instrucciones) o las condiciones del método elegido por el cliente, según `order.paymentDetails`.
+
+### Archivos tocados
+- `js/pages/admin.js`
+- `css/styles.css`
+- `resumen.txt` (este archivo)

@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Tienda online de fundas para iPhone, AirPods, auriculares, cargadores y accesorios tecnológicos.">
+<title>URBN — Accesorios para iPhone</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+<div class="device-gate" id="deviceGate" role="dialog" aria-modal="true" aria-label="Elegí tu dispositivo">
+  <div class="device-gate__card">
+    <span class="device-gate__logo">
+      <svg width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect width="24" height="24" rx="7" fill="url(#gd1)"/>
+        <path d="M12 6l1.6 4.4L18 12l-4.4 1.6L12 18l-1.6-4.4L6 12l4.4-1.6L12 6z" fill="#fff"/>
+        <defs><linearGradient id="gd1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+      </svg>
+    </span>
+    <h1 class="device-gate__title">¿Dónde vas a navegar?</h1>
+    <p class="device-gate__sub">Elegí tu dispositivo para una experiencia adaptada.</p>
+    <div class="device-gate__options">
+      <button class="device-gate__opt" data-device="desktop" type="button">
+        <span class="device-gate__icon">💻</span>
+        <strong>COMPUTADORA</strong>
+        <span class="device-gate__hint">Experiencia completa en pantalla grande</span>
+      </button>
+      <button class="device-gate__opt" data-device="mobile" type="button">
+        <span class="device-gate__icon">📱</span>
+        <strong>CELULAR</strong>
+        <span class="device-gate__hint">Diseño adaptado para celular</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="promo" id="promoBar">
+  <span class="container promo__text" id="promoText"></span>
+</div>
+
+<header class="navbar" id="navbar">
+  <div class="container navbar__inner">
+    <a class="brand" href="#/" aria-label="Ir al inicio">
+      <span class="brand__mark">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <rect width="24" height="24" rx="7" fill="url(#g1)"/>
+          <path d="M12 6l1.6 4.4L18 12l-4.4 1.6L12 18l-1.6-4.4L6 12l4.4-1.6L12 6z" fill="#fff"/>
+          <defs><linearGradient id="g1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#6366f1"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+        </svg>
+      </span>
+      <span class="brand__name" id="brandName"></span>
+    </a>
+    <div class="navbar__search" role="search">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>
+      </svg>
+      <input id="searchInput" type="search" placeholder="Buscar productos…" autocomplete="off" aria-label="Buscar productos">
+    </div>
+    <nav class="nav-links" id="navLinks" aria-label="Navegación principal">
+      <a href="#/" data-nav="home">Inicio</a>
+      <a href="#/tienda" data-nav="tienda">Tienda</a>
+      <a href="#/admin" data-nav="admin">Panel</a>
+    </nav>
+    <button class="cartbtn" id="cartToggle" aria-label="Abrir carrito">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="9" cy="21" r="1.5"/><circle cx="19" cy="21" r="1.5"/>
+        <path d="M2 3h3l2.6 12.4a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 2-1.6L22 7H6"/>
+      </svg>
+      <span class="cartbtn__badge" id="cartBadge" hidden>0</span>
+    </button>
+    <button class="hamburger" id="hamburger" aria-label="Abrir menú" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" hidden>
+  <div class="mobile-menu__search" role="search">
+    <input id="mobileSearchInput" type="search" placeholder="Buscar productos…" autocomplete="off" aria-label="Buscar productos">
+  </div>
+  <a href="#/" data-nav="home">Inicio</a>
+  <a href="#/tienda" data-nav="tienda">Tienda</a>
+  <a href="#/contacto" data-nav="contacto">Contacto</a>
+  <a href="#/admin" data-nav="admin">Panel</a>
+</div>
+
+<main id="app" class="app"></main>
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__col">
+      <span class="footer__brand" id="footerBrand"></span>
+      <p class="footer__note" id="footerNote">Accesorios tecnológicos con identidad propia.</p>
+    </div>
+    <nav class="footer__links" aria-label="Enlaces">
+      <a href="#/contacto">Contacto</a>
+      <a href="#/sobre">Sobre nosotros</a>
+      <a href="#/privacidad">Privacidad</a>
+      <a href="#/terminos">Términos</a>
+    </nav>
+    <p class="footer__copy">Catálogo online · <span id="footerYear"></span></p>
+  </div>
+</footer>
+
+<div id="toastRoot" class="toast-root" aria-live="polite"></div>
+<div id="modalRoot"></div>
+
+<aside class="drawer" id="cartDrawer" aria-hidden="true" aria-label="Carrito de compras"></aside>
+<div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+<script src="js/db.js"></script>
+<script src="js/store.js"></script>
+<script src="js/components.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/view-catalog.js"></script>
+<script src="js/pages/home.js"></script>
+<script src="js/pages/catalog.js"></script>
+<script src="js/pages/product.js"></script>
+<script src="js/pages/checkout.js"></script>
+<script src="js/pages/success.js"></script>
+<script src="js/pages/info.js"></script>
+<script src="js/pages/admin.js"></script>
+<script src="js/router.js"></script>
+<script src="js/cartview.js"></script>
+<script src="js/device.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

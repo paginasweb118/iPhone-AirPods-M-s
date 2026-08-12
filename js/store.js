@@ -1,0 +1,10 @@
+window.Store={
+  query:'',
+  categoryId:'all',
+  model:'all',
+  saleOnly:false,
+  featuredOnly:false,
+  availability:false,
+  maxPrice:0,
+  sort:'new'
+};
